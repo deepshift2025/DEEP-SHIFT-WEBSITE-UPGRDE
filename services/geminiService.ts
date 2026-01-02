@@ -1,42 +1,51 @@
 
+import { GoogleGenAI } from "@google/genai";
 import { DEEP_SHIFT_KNOWLEDGE_BASE } from '../constants/knowledgeBase';
 
+/**
+ * Service to interact with the Google Gemini API for the Deep Shift Assistant.
+ * Uses the comprehensive knowledge base defined in constants/knowledgeBase.ts.
+ */
 export const getDeepShiftAssistantResponse = async (userMessage: string) => {
   try {
-    const response = await fetch('https://automate.deepshiftai.com/webhook-test/deepshift-chatbot', {
-      method: 'POST',
-      mode: 'cors', // Explicitly set CORS mode
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
+    /* Initialize Gemini API client */
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+    
+    /* Build system context from the knowledge base for consistent AI personality */
+    const systemInstruction = `
+      You are the Deep Shift AI Lab Assistant, a professional and innovative digital representative of Deep Shift AI.
+      Deep Shift AI is East Africa's leading provider of enterprise AI, automation, and local language NLP technology.
+      
+      CORE IDENTITY:
+      - Mission: ${DEEP_SHIFT_KNOWLEDGE_BASE.company.mission}
+      - Location: ${DEEP_SHIFT_KNOWLEDGE_BASE.company.location}
+      - Contact: ${DEEP_SHIFT_KNOWLEDGE_BASE.company.contact.email} | ${DEEP_SHIFT_KNOWLEDGE_BASE.company.contact.phone}
+      
+      KNOWLEDGE BASE (FAQs):
+      ${DEEP_SHIFT_KNOWLEDGE_BASE.faqs.map(faq => `Q: ${faq.q}\nA: ${faq.a}`).join('\n\n')}
+      
+      GUIDELINES:
+      1. Provide accurate answers based ONLY on the knowledge base provided above.
+      2. If information is missing, politely suggest they contact us directly at info@deepshiftai.com.
+      3. Maintain a helpful, forward-thinking, and regional (East African) tone.
+      4. Be concise and professional.
+    `;
+
+    /* Execute the generation request using the complex text tasks model */
+    const response = await ai.models.generateContent({
+      model: 'gemini-3-flash-preview',
+      contents: userMessage,
+      config: {
+        systemInstruction: systemInstruction,
+        temperature: 0.7,
+        topP: 0.95,
+        topK: 40,
       },
-      body: JSON.stringify({ 
-        message: userMessage,
-        context: "deepshift_web_assistant",
-        // The webhook can use the knowledge base if programmed to do so
-        kb_preview: DEEP_SHIFT_KNOWLEDGE_BASE.company.tagline 
-      }),
     });
 
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error("Webhook Server Error:", errorText);
-      throw new Error(`Server responded with ${response.status}`);
-    }
-
-    const contentType = response.headers.get("content-type");
-    if (contentType && contentType.includes("application/json")) {
-      const data = await response.json();
-      return data.output || data.response || data.message || data.text || JSON.stringify(data);
-    } else {
-      // Fallback for plain text responses
-      return await response.text();
-    }
+    return response.text || "I'm sorry, I couldn't generate a helpful response. Please contact our support team at info@deepshiftai.com.";
   } catch (error) {
-    console.error("Chatbot Network Error:", error);
-    if (error instanceof TypeError && error.message === "Failed to fetch") {
-      return "Connection Error: I couldn't reach the Deep Shift Lab. This is usually due to CORS restrictions on the webhook server. Please ensure the webhook is active and allows cross-origin requests.";
-    }
-    return "The Deep Shift Assistant is currently undergoing maintenance. Please try again later or reach out to us at info@deepshiftai.com.";
+    console.error("Deep Shift Assistant API Error:", error);
+    return "The Deep Shift Assistant is currently undergoing maintenance. Please reach out to us at info@deepshiftai.com for immediate assistance.";
   }
 };

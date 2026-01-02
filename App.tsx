@@ -17,6 +17,7 @@ import AdminDashboard from './pages/AdminDashboard';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
 import Jobs from './pages/Jobs';
+import JobDetail from './pages/JobDetail';
 import Internships from './pages/Internships';
 import ApplyInternship from './pages/ApplyInternship';
 import ApplyJob from './pages/ApplyJob';
@@ -48,6 +49,7 @@ const App: React.FC = () => {
             <Route path="/news-events/:id" element={<NewsDetail />} />
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/careers/jobs" element={<Jobs />} />
+            <Route path="/careers/jobs/:id" element={<JobDetail />} />
             <Route path="/careers/jobs/apply" element={<ApplyJob />} />
             <Route path="/careers/internships" element={<Internships />} />
             <Route path="/careers/internships/apply" element={<ApplyInternship />} />

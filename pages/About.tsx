@@ -48,7 +48,7 @@ const About: React.FC = () => {
             <div className="relative">
               <div className="aspect-video bg-gray-100 rounded-[40px] overflow-hidden shadow-2xl relative border border-gray-100">
                 <img 
-                  src="https://picsum.photos/seed/hub-kampala/1200/800" 
+                  src="https://i.postimg.cc/cJDgSwLB/national-ict-hub.jpg" 
                   alt="National ICT Innovation Hub Kampala" 
                   className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
                 />
@@ -124,9 +124,42 @@ const About: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 mb-20">
             {[
-              { name: "Executive Leadership", role: "AI Strategy & Operations", bio: "Leading the vision to transform East African industries through custom agentic AI systems.", img: "https://picsum.photos/seed/lead1/400/400" },
-              { name: "Principal Researcher", role: "Machine Learning & NLP", bio: "Expert in low-resource language modeling and context-aware translation architectures.", img: "https://picsum.photos/seed/lead2/400/400" },
-              { name: "Head of Partnerships", role: "Government & Enterprise", bio: "Driving collaborative growth between the National Innovation Hub and regional corporate partners.", img: "https://picsum.photos/seed/lead3/400/400" }
+              { 
+                name: "Dr. Eng Byamugisha Peter", 
+                role: "Founder & CEO", 
+                bio: "BSC Telcom Eng, MSC Cyber Sec, Phd.Cand - MIS, A.I, ML & NLP", 
+                img: "https://i.postimg.cc/tgckcq2s/PETERW_(1).png" 
+              },
+              { 
+                name: "Robert Ssali Balagadde", 
+                role: "C.T.O", 
+                bio: "PhD (Computer Science and Engineering), Professor (Associate). A.I & ML, NLP Expert", 
+                img: "https://i.postimg.cc/VvR0fbL7/Robert-Balagadde.jpg" 
+              },
+              { 
+                name: "Nalule Grace", 
+                role: "CFO & Sales Manager", 
+                bio: "CPA, Msc, Bsc Account & Finance specialist leading our fiscal strategy and regional growth.", 
+                img: "https://i.postimg.cc/sfmQf6Cw/dolaz-ai-style-(1).png" 
+              },
+              { 
+                name: "Prisca Kuula Angela", 
+                role: "Administrator & Developer", 
+                bio: "Bsc Computer Science. Overseeing lab operations and cross-functional software development projects.", 
+                img: "https://i.postimg.cc/Gm7PNg9q/Whats_App_Image_2025_12_31_at_12_03_24_AMasad.jpg" 
+              },
+              { 
+                name: "Kageiga Irene", 
+                role: "Partner Relations & Sales Manager", 
+                bio: "Driving high-impact enterprise partnerships and ecosystem engagement across East Africa.", 
+                img: "https://i.postimg.cc/JhFxFrPN/irene.png" 
+              },
+              { 
+                name: "Sammy Waliggo Numugera", 
+                role: "Chief Instructor & Head of Training", 
+                bio: "Lead curriculum designer for our Corporate Academy and technical capacity building programs.", 
+                img: "https://i.postimg.cc/9FYs2XPT/sammy-waligoo-(1).png" 
+              }
             ].map((member, i) => (
               <div key={i} className="bg-white rounded-[40px] overflow-hidden shadow-sm hover:shadow-2xl transition-all group border border-gray-100">
                 <div className="aspect-square bg-gray-200 relative overflow-hidden">
@@ -139,7 +172,7 @@ const About: React.FC = () => {
                 <div className="p-8">
                   <h4 className="text-xl font-poppins font-bold text-navy mb-1">{member.name}</h4>
                   <div className="text-sm font-bold text-innovation-orange mb-4 uppercase tracking-wider">{member.role}</div>
-                  <p className="text-sm text-gray-500 leading-relaxed">{member.bio}</p>
+                  <p className="text-xs text-gray-500 leading-relaxed line-clamp-3">{member.bio}</p>
                 </div>
               </div>
             ))}
@@ -175,7 +208,7 @@ const About: React.FC = () => {
                     <div key={i} className="bg-white/5 border border-white/10 p-4 rounded-2xl flex flex-col items-center text-center group hover:bg-white/10 transition-colors">
                       <div className={`mb-2 ${stat.color === 'orange' ? 'text-innovation-orange' : 'text-innovation-blue'}`}>{stat.icon}</div>
                       <div className="text-2xl font-bold mb-1">{stat.count}</div>
-                      <div className="text-[10px] text-gray-500 font-bold uppercase tracking-tighter">{stat.label}</div>
+                      <div className="text-[10px] text-gray-400 font-bold uppercase tracking-tighter">{stat.label}</div>
                     </div>
                   ))}
                   <div className="col-span-2 sm:col-span-3 bg-innovation-blue/20 border border-innovation-blue/30 p-4 rounded-2xl flex items-center justify-between">
@@ -199,7 +232,7 @@ const About: React.FC = () => {
             <h2 className="text-3xl font-poppins font-bold text-navy mb-4">Strategic Partners</h2>
             <p className="text-gray-500">Collaborating with leading institutions to drive impact across the region.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
             <div className="flex flex-col items-center p-10 bg-white rounded-[40px] border border-gray-100 group hover:border-innovation-orange transition-all shadow-sm">
               <div className="h-24 mb-6 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all overflow-hidden p-2">
                 <img 
@@ -226,6 +259,19 @@ const About: React.FC = () => {
                 As our physical home and strategic facilitator, the Hub provides the infrastructure and government backing necessary to scale AI innovation across Uganda.
               </p>
             </div>
+            <div className="flex flex-col items-center p-10 bg-white rounded-[40px] border border-gray-100 group hover:border-innovation-orange transition-all shadow-sm">
+              <div className="h-24 mb-6 flex items-center justify-center grayscale group-hover:grayscale-0 transition-all overflow-hidden p-2">
+                <img 
+                  src="https://i.postimg.cc/wBqfgncY/GIIT-LOGO-FF.png" 
+                  alt="GIIT Logo" 
+                  className="h-full w-auto object-contain"
+                />
+              </div>
+              <h4 className="text-xl font-bold font-poppins text-navy mb-4 text-center">Genius Institute of Information Technology (G.I.I.T)</h4>
+              <p className="text-center text-sm text-gray-600 leading-relaxed">
+                Based in Kampala, GIIT specializes in online computer science, coding, and AI education for all ages. We partner with them to deliver specialized training in Robotics, AI, and Machine Learning.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -239,10 +285,10 @@ const About: React.FC = () => {
             We are always looking for passionate engineers, researchers, and linguists who want to build the future of AI in Africa.
           </p>
           <div className="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
-            <Link to="/contact" className="w-full sm:w-auto bg-innovation-orange text-white px-10 py-4 rounded-full font-bold text-lg hover:shadow-xl hover:shadow-innovation-orange/20 transition-all">
+            <Link to="/careers/jobs" className="w-full sm:w-auto bg-innovation-orange text-white px-10 py-4 rounded-full font-bold text-lg hover:shadow-xl hover:shadow-innovation-orange/20 transition-all">
               Explore Openings
             </Link>
-            <Link to="/contact" className="w-full sm:w-auto bg-white/10 backdrop-blur-md text-white border border-white/20 px-10 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition-all">
+            <Link to="/careers/internships" className="w-full sm:w-auto bg-white/10 backdrop-blur-md text-white border border-white/20 px-10 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition-all">
               Internship Programs
             </Link>
           </div>
